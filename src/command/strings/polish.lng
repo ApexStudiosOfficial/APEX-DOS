@@ -1,0 +1,1548 @@
+# $Id$
+#
+# FreeCOM national customization file
+#
+#       Language: Polish
+#       Codepage: 852 (Latin-2)
+#       Author:   Mateusz Viste "Fox" / the.killer@wp.pl
+#       Revised:  Piotr Okrutny (2026), reviewed in Weblate
+# 
+# This file is used to generate all the messages that command.com
+# outputs.  This file is the input to the fixstrs program, and it
+# outputs strings.h and strings.dat.  The .DAT file is appended to
+# the command.exe file, and then renamed to command.com.  The .H
+# file contains all the info for the program to retreive the
+# messages.
+#
+# The format of this file is simple.  Blank lines and lines starting
+# with "#" are ignored.
+# Each message starts with a label name that will be used to refer to
+# the message in the program.  A label starts with a colon ":".
+# A label has a version ID attached to it delimited by a hash sign, e.g.:
+#	:TEXT_LABEL#1
+# This version is incremented each time the contents of the string has
+# undergo a larger change. The same language definition may contain the
+# same label up to one time, regardless of the version. FIXSTRS compares
+# both the label and the version ID and both must match.
+# A missing version is assumed as "#0".
+# If there is a percent sign (%) appended to the version, the printf()
+# format string %-style placeholders are compared for the strings. The
+# sign need to be set in DEFAULT.lng only.
+#
+# All lines after the label are the message until a line with a
+# single "." or "," in the first column.  The difference is the
+# period (".") signifies that there will be a final carrage return when
+# the message is displayed, but a comma does not.
+#
+# The body may contain backslash escape sequences as known from C; there
+# are the usual \# (where '#' is a lowercase letter except 'x' or one of
+# "[]{}?"), \\ (to embed a backslash itself)
+# \x?? (where '??' are up to two hexadecimal digits), \0 (to embed a NUL
+# character), \, and \. (to specify a period or comma in the first column
+# of a line) and the single \ at the end of the line to suppress to append
+# a newline character. Note: There is NO octal sequence except the short \0!
+# There is a known bug (or feature): [ignore the very first hash mark]
+#:TEXT_LABEL#2
+#
+#\
+#,
+# Although the first data line appends the newline, the second does not,
+# though the comma removes the newline from the first line.
+
+# Defining prompts
+# Some prompts may cause an user interaction. Those ones should be in sync
+# with the issued text. To define how to interpret a pressed key, they
+# are mapped into metakeys like that: [ignore first hash sign]
+
+## Return value: a -> Yes; else -> No
+#:PROMPT_YES_NO#1
+#YyNn\n\r{CBREAK}
+#aabb b b       b
+# (Yes/No) ? \
+#.
+
+# All strings, which label start with "PROMPT_", are parsed as prompts.
+# The first two lines of the body are special; the first one enumerates all
+# valid keys, the second one assigns arbitrary metakeys. Metakeys may
+# range from 'a' through 'z'; spaces are ignored; everything else cause
+# an error. The comment preceding the prompt definition associates the
+# metakeys with their meaning.
+# The remaining lines of the body contain the text to be displayed.
+#
+# Above example defines a native Yes/No prompt with a space behind the question
+# mark and no appended newline.
+# The metakey 'a' means "User answered with 'Yes'" and 'b' means no.
+# The keys 'Y' and 'y' are mapped to metakey 'a' (aka Yes) and the keys
+# 'N', 'n', Enter and ^Break are mapped to metakey 'b' (aka No).
+# The spaces between the 'b's in the second line had been inserted to
+# align them with the corresponding keys of the first line, hence in order
+# to enhance readability of the association between the pressed keys and their
+# mapping into a metakey.
+#
+# The first line (pressed keys) has to enumerate the ASCII value as returned
+# by DOS or BIOS (INT-10); special keys normally expressed with ASCII code zero,
+# but a non-zero scancode are NOT supported; this limit includes for instance
+# the function keys F1 through F12 and the cursor keys and it is not possible
+# to differ between the number pad and normal keys.
+# The keys may be enumerated by their ASCII character, by a backslash sequence,
+# or a symbolic name enclosed in curly brackets (see FIXSTRS.C "symkeys[]"
+# array about the supported symnames).
+
+
+#
+#  These are error messages
+#
+## Issued if a single character option is unknown
+:TEXT_ERROR_INVALID_SWITCH#0%
+Nieprawidàowy przeà•cznik. - /%c
+.
+
+## Issued if a longname option is unknown
+:TEXT_ERROR_INVALID_LSWITCH#0%
+Nieprawidàowy przeà•cznik. - /%s
+.
+
+## Issued if the context, the type of argument etc. is invalid
+:TEXT_ERROR_ILLFORMED_OPTION#0%
+Nieprawidàowo zapisana opcja: '%s'
+.
+
+:TEXT_ERROR_OPT_ARG#0%
+Opcja '%s' nie moæe mieÜ argumentu
+.
+
+:TEXT_ERROR_OPT_NOARG#0%
+Opcja '%s' wymaga argumentu
+.
+
+:TEXT_INVALID_NUMBER#0%
+Nieprawidàowa liczba w '%s'
+.
+
+:TEXT_ERROR_CLOSE_QUOTE#0%
+Brak zamykaj•cego cudzysàowa: %c
+.
+
+:TEXT_ERROR_TEMPFILE
+Nie moæna utworzyÜ pliku tymczasowego
+.
+
+:TEXT_ERROR_TOO_MANY_PARAMETERS_STR#0%
+Za duæo parametr¢w. - '%s'
+.
+
+:TEXT_ERROR_TOO_MANY_PARAMETERS
+Za duæo parametr¢w.
+.
+
+:TEXT_ERROR_INVALID_PARAMETER#0%
+Nieprawidàowy parametr. - '%s'
+.
+
+:TEXT_ERROR_PATH_NOT_FOUND
+Nie moæna odnale´Ü òcieæki.
+.
+
+:TEXT_ERROR_FILE_NOT_FOUND
+Nie moæna odnale´Ü pliku.
+.
+
+:TEXT_ERROR_SFILE_NOT_FOUND#0%
+Nie moæna odnale´Ü pliku. - '%s'
+.
+
+:TEXT_ERROR_REQ_PARAM_MISSING#0%
+Brak wymaganego parametru.
+.
+
+:TEXT_ERROR_INVALID_DRIVE#0%
+Nieprawidàowe okreòlenie dysku %c:.
+.
+
+:TEXT_ERROR_BADCOMMAND#2%
+Zàe polecenie lub nazwa pliku - "%s".
+.
+
+:TEXT_ERROR_OUT_OF_MEMORY
+Za maào pami©ci.
+.
+
+:TEXT_ERROR_OUT_OF_DOS_MEMORY#1
+Nie udaào si© przydzieliÜ pami©ci DOS.
+.
+
+:TEXT_ERROR_CANNOTPIPE
+Nie moæna utworzyÜ potoku! Nie moæna otworzyÜ pliku tymczasowego!
+.
+
+:TEXT_ERROR_LONG_LINE_BATCHFILE#0%
+Wiersz #%ld pliku wsadowego '%s' jest za dàugi.
+.
+
+:TEXT_ERROR_BFILE_VANISHED#0%
+Nie odnaleziono pliku wsadowego '%s'.
+.
+
+:TEXT_ERROR_BFILE_LABEL#0%
+Plik wsadowy '%s' nie zawiera etykiety '%s'.
+.
+
+:TEXT_ERROR_DIRFCT_FAILED#1%
+%s - niepowodzenie dla '%s'.
+.
+# The next three errors must remain in this order!
+:TEXT_ERROR_SET_ENV_VAR#0%
+Nie moæna ustawiÜ zmiennej òrodowiskowej '%s'.
+Czy òrodowisko jest peàne?
+.
+:TEXT_ERROR_ENV_VAR_NOT_FOUND#0%
+Nie odnaleziono zmiennej òrodowiskowej '%s'.
+.
+:TEXT_ERROR_NO_ENVIRONMENT
+Brak òrodowiska. ByÜ moæe za maào pami©ci. Uæyj opcji /E.
+.
+
+# The next three errors must remain in this order!
+:TEXT_ERROR_SET_ALIAS#1%
+Nie moæna ustawiÜ aliasu '%s'. Czy obszar alias¢w jest peàny?
+.
+:TEXT_ERROR_ALIAS_NOT_FOUND#1%
+Nie znaleziono aliasu '%s'.
+.
+:TEXT_ERROR_NO_ALIAS_SEGMENT#1
+Brak obszaru alias¢w. ByÜ moæe za maào pami©ci.
+.
+
+:TEXT_ERROR_SYNTAX_STR#0%
+Bà•d skàadni. - '%s'
+.
+
+:TEXT_ERROR_SYNTAX
+Bà•d skàadni.
+.
+
+:TEXT_ERROR_FILENAME_TOO_LONG#0%
+Zbyt dàuga nazwa pliku. - '%s'
+.
+
+:TEXT_ERROR_SELFCOPY#0%
+Nie moæna skopiowaÜ '%s' do niego samego
+.
+
+:TEXT_ERROR_COMMAND_TOO_LONG
+Wiersz polecenia po rozwini©ciu alias¢w jest za dàugi!
+.
+
+:TEXT_ERROR_LINE_TOO_LONG
+Wiersz polecenia dàuæszy niæ 125 znak¢w.
+.
+
+:TEXT_ERROR_HISTORY_SIZE#1%
+Nieprawidàowy rozmiar historii '%s'.
+.
+
+:TEXT_HISTORY_EMPTY#1
+Historia polece‰ jest pusta.
+.
+
+
+:TEXT_ERROR_BAD_MCB_CHAIN
+Uszkodzony àa‰cuch MCB lub system niezgodny z MS-DOS.
+.
+
+:TEXT_ERROR_UNDEFINED_ERROR#0%
+Niezdefiniowany bà•d %d.
+.
+
+:TEXT_ERROR_REGION_WARNING#0%
+Niedozwolony obszar pami©ci %d - zignorowano.
+.
+
+:TEXT_ERROR_ON_OR_OFF
+Trzeba podaÜ opcj© ON lub OFF.
+.
+
+:TEXT_ERROR_BAD_VARIABLE
+Nieprawidàowe okreòlenie zmiennej.
+.
+
+:TEXT_ERROR_IN_MISSING#1
+FOR: brak IN.
+.
+
+:TEXT_ERROR_MISSING_PARENTHESES#1
+Brakuje jednego lub obu nawias¢w.
+.
+
+:TEXT_ERROR_DO_MISSING#1
+FOR: brak DO.
+.
+
+:TEXT_ERROR_NO_COMMAND_AFTER_DO#1
+FOR: brak polecenia po DO.
+.
+
+:TEXT_ERROR_REDIRECT_FROM_FILE#0%
+Nie moæna przekierowaÜ wejòcia z pliku '%s'.
+.
+
+:TEXT_ERROR_REDIRECT_TO_FILE#0%
+Nie moæna przekierowaÜ wyjòcia do pliku '%s'.
+.
+
+:TEXT_ERROR_EMPTY_REDIRECTION#1
+Puste przekierowanie.
+.
+
+:TEXT_ERROR_INVALID_DATE
+Nieprawidàowa data.
+.
+
+:TEXT_ERROR_INVALID_TIME
+Nieprawidàowa godzina.
+.
+
+:TEXT_ERROR_NO_GOTO_LABEL
+Nie podano etykiety dla GOTO.
+.
+
+:TEXT_CTTY_NOTIMPLEMENTED
+Polecenie CTTY nie zostaào wkompilowane w ten COMMAND.COM.
+.
+
+:TEXT_ERROR_NORW_DEVICE#0%
+Nieprawidàowe urz•dzenie lub urz•dzenie bez odczytu i zapisu: '%s'.
+.
+
+:TEXT_ERROR_CTTY_DUP#0%
+Nie udaào si© przeà•czyÜ deskryptor¢w plik¢w na terminal '%s'.
+.
+
+:TEXT_ERROR_L_NOTIMPLEMENTED
+/L nie jest jeszcze zaimplementowane.
+.
+
+:TEXT_ERROR_U_NOTIMPLEMENTED
+/U nie jest jeszcze zaimplementowane.
+.
+
+:TEXT_ERROR_WRITING_DEST
+Bà•d zapisu do celu.
+.
+
+:TEXT_ERROR_CANNOT_OPEN_SOURCE#0%
+Nie moæna otworzyÜ ´r¢dàa. - '%s'
+.
+
+:TEXT_ERROR_OPEN_FILE#0%
+Nie moæna otworzyÜ pliku '%s'
+.
+
+:TEXT_ERROR_READ_FILE#0%
+Nie moæna odczytaÜ z pliku '%s'
+.
+
+:TEXT_ERROR_WRITE_FILE#0%
+Nie moæna zapisaÜ do pliku '%s'
+.
+
+:TEXT_ERROR_LEADING_PLUS
+Znak à•czenia '+' nie moæe staÜ przed argumentami.
+.
+
+:TEXT_ERROR_TRAILING_PLUS
+Znak à•czenia '+' nie moæe staÜ po argumentach.
+.
+
+:TEXT_ERROR_NOTHING_TO_DO
+Nic do zrobienia.
+.
+
+:TEXT_ERROR_COPY
+Bà•d COPY
+.
+
+:TEXT_ERROR_IF_EXIST_NO_FILENAME#1
+IF EXIST: brak nazwy pliku
+.
+:TEXT_ERROR_IF_ERRORLEVEL_NO_NUMBER#1
+IF ERRORLEVEL: brak liczby
+.
+:TEXT_ERROR_IF_ERRORLEVEL_INVALID_NUMBER#1
+IF ERRORLEVEL: nieprawidàowa liczba
+.
+:TEXT_ERROR_IF_MISSING_COMMAND#1
+IF: brak polecenia
+.
+
+:TEXT_NOT_IMPLEMENTED_YET
+Niestety... jeszcze nie zaimplementowane.
+.
+
+:TEXT_FAILED_LOAD_STRINGS
+Nie udaào si© zaàadowaÜ komunikat¢w do pami©ci.
+.
+
+:TEXT_MSG_NOTIMPLEMENTED
+Opcja /MSG nie zostaàa wkompilowana w ten COMMAND.COM.
+.
+
+:TEXT_MSG_ITEMS_DISPLAYED#1%
+Wyòwietlono pozycji: %u.
+.
+
+:TEXT_CORRUPT_COMMAND_LINE
+Uszkodzony wiersz polecenia. To bà•d wewn©trzny, zwi•zany z systemem,
+w kt¢rym dziaàa COMMAND.COM. Zgàoò ten bà•d.
+.
+
+:TEXT_QUOTED_C_OR_K#1
+Opcji /C i /K nie moæna ujmowaÜ w cudzysà¢w - zostaày zignorowane.
+.
+
+:TEXT_INIT_FULLY_QUALIFIED#1%
+ócieæka do COMMAND.COM musi byÜ peàna!
+Czyli z liter• dysku i zaczynaj•ca si© od ukoònika odwrotnego (\\).
+Na przykàad: C:\\FDOS
+
+COMMAND.COM przyjmuje teraz òcieæk©:
+%s
+.
+
+:TEXT_ERROR_RESTORE_SESSION
+Nie udaào si© przywr¢ciÜ informacji o sesji - ustawienia lokalne
+zostaày utracone. Przyczyn© podaj• powyæsze komunikaty o bà©dach.
+.
+
+:TEXT_ERROR_SAVE_SESSION
+Nie moæna zachowaÜ bieæ•cych informacji na czas wywoàania programu.
+Przyczyn© podaj• powyæsze komunikaty o bà©dach.
+.
+
+:TEXT_ERROR_CWD_FAILED#1%
+Dysk %c: nie odpowiada.
+.
+
+:TEXT_ERROR_KSWAP_ALIAS_SIZE
+Wymiana nie powiodàa si©: aliasy zajmuj• za duæo pami©ci.
+.
+
+
+:TEXT_ERROR_KSWAP_ALLOCMEM
+Wymiana nie powiodàa si©: nie moæna przydzieliÜ pami©ci dalekiej.
+.
+
+:TEXT_ERROR_ALIAS_OUT_OF_MEM#1
+Brak miejsca w obszarze alias¢w.
+.
+
+:TEXT_ERROR_ALIAS_NO_SUCH#1%
+Nie ma takiego aliasu: '%s'
+.
+
+:TEXT_ERROR_ALIAS_INSERT#1
+Nie udaào si© dodaÜ aliasu.
+.
+
+:TEXT_ALIAS_INVALID_NAME#1%
+Nieprawidàowa nazwa aliasu '%s'.
+.
+
+:TEXT_ERROR_LOADING_CONTEXT#1
+Nie moæna zaàadowaÜ moduàu kontekstu ani obsàugi bà©d¢w krytycznych.
+.
+
+:TEXT_ERROR_CONTEXT_OUT_OF_MEMORY#1
+Za maào pami©ci kontekstu.
+Jeòli bà•d si© powtarza, zwi©ksz kt¢ryò z bufor¢w wewn©trznych,
+np. histori©, stos katalog¢w itp.
+.
+
+:TEXT_ERROR_CONTEXT_LENGTH#1%
+ù•czny rozmiar kontekstu (%lu bajt¢w) przekracza limit.
+Zmniejszanie kontekstu do %u bajt¢w.
+.
+
+:TEXT_ERROR_CONTEXT_ADD_STATUS#1
+Nie udaào si© dodaÜ informacji o stanie do kontekstu. Moæe to oznaczaÜ
+uszkodzenie pami©ci lub ´le ustalony minimalny rozmiar kontekstu.
+Powiadom opiekuna FreeCOM na liòcie dyskusyjnej:
+freedos-devel@lists.sourceforge.net
+.
+
+:TEXT_ERROR_CONTEXT_AFTER_SWAP#1
+Po wymianie brakuje kontekstu. Kontekst zostanie utworzony od nowa,
+ale wszystkie aliasy itp. zostaày utracone.
+.
+
+:TEXT_ERROR_PERMISSION_DENIED#1%
+%s: Brak dost©pu
+.
+
+:TEXT_ERROR_NO_SUCH_FILE#1%
+%s: Nie ma takiego pliku ani katalogu
+.
+
+:TEXT_ERROR_UNKNOWN_ERROR#1%
+%s: Nieznany bà•d
+.
+
+#
+# Informational messages
+#
+
+:TEXT_MSG_PAUSE#1
+Naciònij dowolny klawisz, aby kontynuowaÜ . . .\
+.
+
+:TEXT_MSG_HISTORY_SIZE#0%
+Rozmiar historii: %d bajt¢w.
+.
+
+:TEXT_MSG_DOSKEY
+Funkcje DOSKEY s• juæ wà•czone w interpreterze polece‰.
+.
+
+:TEXT_MSG_ECHO_STATE#0%
+ECHO jest w stanie %s
+.
+
+:TEXT_MSG_VERIFY_STATE#0%
+VERIFY jest w stanie %s
+.
+
+:TEXT_MSG_FDDEBUG_STATE#0%
+Wyjòcie DEBUG jest w stanie %s.
+.
+:TEXT_MSG_FDDEBUG_TARGET#0%
+Wyjòcie DEBUG jest kierowane do '%s'.
+.
+
+:TEXT_MSG_BREAK_STATE#0%
+BREAK jest w stanie %s
+.
+
+:TEXT_MSG_LFNFOR_STATE#0%
+LFNFOR jest w stanie %s
+.
+
+:TEXT_MSG_LFNFOR_COMPLETE_STATE#0%
+Uzupeànianie LFN jest w stanie %s
+.
+
+:TEXT_MSG_CURRENT_DATE#0%
+Bieæ•ca data: %s
+.
+
+## The three DATE prompts MUST be in this order!
+:TEXT_MSG_ENTER_DATE_AMERICAN#1%
+Wprowad´ now• dat© (mm%sdd%s[rr]rr): \
+.
+:TEXT_MSG_ENTER_DATE_EUROPE#1%
+Wprowad´ now• dat© (dd%smm%s[rr]rr): \
+.
+:TEXT_MSG_ENTER_DATE_JAPANESE#1%
+Wprowad´ now• dat© ([rr]rr%smm%sdd): \
+.
+
+:TEXT_MSG_CURRENT_TIME#0%
+Bieæ•ca godzina: %s
+.
+
+:TEXT_STRING_PM#1
+ pm\
+.
+:TEXT_STRING_AM#1
+ am\
+.
+
+:TEXT_MSG_ENTER_TIME#1
+Wprowad´ now• godzin©: \
+.
+
+# src-file <operation> target-file
+:TEXT_MSG_COPYING#0%
+%s %s %s
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Used by Delete all (Y/N) --> let ENTER default to NO
+# Return value: a -> Yes; else -> No
+:PROMPT_DELETE_ALL#1%
+TtNn{CR}{LF}{CBREAK}
+aabb   b   b       b
+Wszystkie pliki w '%s' zostan• usuni©te!
+Czy na pewno (T/N)? \
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Return value: a -> Yes; else -> No
+:PROMPT_YES_NO#1
+TtNn{LF}{CR}{CBREAK}{ESC}
+aabb   a   a       b    b
+ [Tak=ENTER, Nie=ESC] ? \
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Attention: This prompt is issued via BIOS; any newline MUST be prefixed
+#	by \r!
+# Return value: a -> Yes; b -> No; c -> All; else -> Undefined
+:PROMPT_CANCEL_BATCH#1%
+TtNnWwQq{LF}{CR}{CBREAK}{ESC}
+aabbcccc   a   a       c    b
+Naciòni©to Ctrl+Break.\r
+Czy zako‰czyÜ plik wsadowy '%s' (Tak/Nie/Wszystkie) ? \
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Return value: a -> Yes; b -> No; c -> All; d -> Quit
+:PROMPT_OVERWRITE_FILE#1%
+TtNnWwKk{BREAK}{ENTER}{ESC}
+aabbccdd      d      a    b
+Zast•piÜ '%s' (Tak/Nie/Wszystkie/Koniec) ? \
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Return value: a -> Yes; b -> No; c -> All; d -> Quit
+:PROMPT_APPEND_FILE#1%
+TtNnWwKk{BREAK}{ENTER}{ESC}
+aabbccdd      d      a    b
+DopisaÜ do '%s' (Tak/Nie/Wszystkie/Koniec) ? \
+.
+
+# This prompt MUST include the pseudo key CBREAK!
+# Note: This prompt ignores DOS NLS intentionally in order to
+# keep interactive prompt & user-interaction in sync.
+# Return value: a -> Yes; b -> No; c -> All; d -> Quit
+:PROMPT_DELETE_FILE#1%
+TtNnWwKk{BREAK}{ENTER}{ESC}
+aabbccdd      d      a    b
+Usun•Ü '%s' (Tak/Nie/Wszystkie/Koniec) ? \
+.
+
+:TEXT_UNKNOWN_FILENAME#1
+<<nieznany>>\
+.
+
+:TEXT_DIRSTACK_EMPTY
+Stos katalog¢w jest pusty.
+.
+
+## Strings to construct the DIR output
+:TEXT_DIR_HDR_VOLUME#1%
+ Wolumin w stacji dysk¢w %c \
+.
+:TEXT_DIR_HDR_VOLUME_STRING#0%
+to %s
+.
+:TEXT_DIR_HDR_VOLUME_NONE
+nie ma etykiety
+.
+:TEXT_DIR_HDR_SERIAL_NUMBER#0%
+ Numer seryjny woluminu: %04X-%04X
+.
+:TEXT_DIR_FTR_FILES#1%
+%10s plik(¢w)\
+.
+:TEXT_DIR_FTR_BYTES#0%
+   %12s bajt¢w
+.
+:TEXT_DIR_FTR_TOTAL_NUMBER
+Razem plik¢w na liòcie:
+.
+:TEXT_DIR_FTR_DIRS#1%
+%10s katalog(¢w)\
+.
+:TEXT_DIR_FTR_BYTES_FREE#0%
+ %15s bajt¢w wolnych
+.
+:TEXT_DIR_DIRECTORY#0%
+Katalog %s
+.
+:TEXT_DIR_DIRECTORY_WITH_SPACE#0%
+ Katalog %s
+.
+:TEXT_DIR_LINE_FILENAME_WIDE#1%
+%-15s\
+.
+:TEXT_DIR_LINE_FILENAME_BARE#1%
+%s
+.
+:TEXT_DIR_LINE_FILENAME_SINGLE#1%
+%-13s\
+.
+:TEXT_DIR_LINE_FILENAME#1%
+%-8s %-3s \
+.
+:TEXT_DIR_LINE_SIZE_DIR#1
+        <KAT> \
+.
+:TEXT_DIR_LINE_SIZE#1%
+   %10s \
+.
+
+:TEXT_FILE_COMPLATION_DISPLAY#1%
+%-14s\
+.
+
+:TEXT_MSG_PATH#0%
+PATH=%s
+.
+:TEXT_MSG_PATH_NONE#1
+Nie zdefiniowano òcieæki wyszukiwania.
+.
+
+## The following names MUST be in this order!
+:TEXT_WEEKDAY_SHORT_NAME_SUNDAY#1
+Nie\
+.
+:TEXT_WEEKDAY_SHORT_NAME_MONDAY#1
+Pon\
+.
+:TEXT_WEEKDAY_SHORT_NAME_TUESDAY#1
+Wto\
+.
+:TEXT_WEEKDAY_SHORT_NAME_WEDNSDAY#1
+óro\
+.
+:TEXT_WEEKDAY_SHORT_NAME_THURSDAY#1
+Czw\
+.
+:TEXT_WEEKDAY_SHORT_NAME_FRIDAY#1
+Pi•\
+.
+:TEXT_WEEKDAY_SHORT_NAME_SATURDAY#1
+Sob\
+.
+
+# Displayed by DEL how many files were removed.
+# These three strings must be kept in order!
+:TEXT_MSG_DEL_CNT_FILES#1
+Nie usuni©to æadnego pliku.
+.
+:TEXT_MSG_DEL_CNT_FILES_1#1
+Usuni©to jeden plik.
+.
+:TEXT_MSG_DEL_CNT_FILES_2#1%
+Usuni©to plik¢w: %u.
+.
+
+:TEXT_MSG_SHOWCMD_INTERNAL_COMMANDS
+Dost©pne polecenia wewn©trzne:
+.
+
+:TEXT_MSG_SHOWCMD_FEATURES
+
+Dost©pne funkcje:
+.
+
+## Displayed within "?" <-> showcmd() to enumerate the included features
+## Note the trailing single space
+:TEXT_SHOWCMD_FEATURE_ALIASES#1
+[aliasy] \
+.
+:TEXT_SHOWCMD_FEATURE_ENHANCED_INPUT#1
+[rozszerzone wprowadzanie] \
+.
+:TEXT_SHOWCMD_FEATURE_HISTORY#1
+[historia] \
+.
+:TEXT_SHOWCMD_FEATURE_FILENAME_COMPLETION#1
+[uzupeànianie nazw plik¢w]
+.
+:TEXT_SHOWCMD_FEATURE_SWAP_EXEC#1
+[wymiana] \
+.
+:TEXT_SHOWCMD_FEATURE_CALL_LOGGING#1
+[rejestrowanie startu] \
+.
+:TEXT_SHOWCMD_FEATURE_LAST_DIR#1
+[poprzedni katalog] \
+.
+:TEXT_SHOWCMD_FEATURE_LONG_FILENAMES#1
+[dàugie nazwy plik¢w] \
+.
+:TEXT_SHOWCMD_FEATURE_KERNEL_SWAP_SHELL#1
+[wymiana przez j•dro] \
+.
+:TEXT_SHOWCMD_FEATURE_XMS_SWAP#1
+[wymiana do XMS]
+.
+:TEXT_SHOWCMD_DEFAULT_TO_SWAP#1
+[domyòlnie wymiana] \
+.
+:TEXT_SHOWCMD_FEATURE_INSTALLABLE_COMMANDS#1
+[polecenia instalowalne]
+.
+:TEXT_SHOWCMD_FEATURE_NLS#1
+[DOS NLS] \
+.
+:TEXT_SHOWCMD_FEATURE_DIRSTACK#1
+[stos katalog¢w (PUSHD)] \
+.
+:TEXT_SHOWCMD_FEATURE_DEBUG#1
+[debugowanie FreeCOM] \
+.
+
+:TEXT_MSG_INIT_BYPASS_AUTOEXEC#1
+
+Naciònij F8, aby wykonywaÜ krokowo, lub F5, aby pomin•Ü %s... \
+.
+:TEXT_MSG_INIT_BYPASSING_AUTOEXEC#0%
+Pomijanie '%s'.
+.
+
+:TEXT_MSG_VER_DOS_VERSION#0%
+Wersja DOS %u.%02u
+.
+
+:TEXT_MSG_VER_EARLY_FREEDOS
+J•dro FreeDOS (kompilacja 1933 lub wczeòniejsza)
+.
+
+:TEXT_MSG_VER_LATER_FREEDOS#0%
+Wersja j•dra FreeDOS: %d.%d.%d
+.
+
+
+:TEXT_MSG_VER_WARRANTY
+Copyright (C) 1994-2001 Tim Norman i inni.
+
+Niniejszy program rozpowszechniany jest z nadziej•, iæ b©dzie uæyteczny,
+jednak BEZ JAKIEJKOLWIEK GWARANCJI, nawet domyòlnej gwarancji PRZYDATNOóCI
+HANDLOWEJ albo PRZYDATNOóCI DO OKREóLONYCH ZASTOSOWA„. W celu uzyskania
+bliæszych informacji zapoznaj si© z GNU General Public License.
+
+Raporty o bà©dach prosz© wysyàaÜ do freedos-devel@lists.sourceforge.net
+Nowe wersje dost©pne pod http://freedos.sourceforge.net/freecom
+.
+
+:TEXT_MSG_VER_REDISTRIBUTION
+Copyright (C) 1994-2001 Tim Norman i inni.
+
+Niniejszy program jest wolnym oprogramowaniem; moæesz go rozprowadzaÜ dalej
+i/lub modyfikowaÜ na warunkach Powszechnej Licencji Publicznej GNU, wydanej
+przez Fundacj© Wolnego Oprogramowania - wedàug wersji 2-giej tej Licencji lub
+kt¢rejò z p¢´niejszych wersji.
+
+Raporty o bà©dach prosz© wysyàaÜ do freedos-devel@lists.sourceforge.net
+Nowe wersje dost©pne pod http://freedos.sourceforge.net/freecom
+.
+
+:TEXT_MSG_VER_DEVELOPERS
+
+Shell FreeDOS jest rozwijany przez wielu tw¢rc¢w, prosz© zapoznaÜ si©
+z zaà•czonym plikiem HISTORY.TXT.
+
+Raporty o bà©dach prosz© wysyàaÜ do freedos-devel@lists.sourceforge.net
+Nowe wersje dost©pne pod http://freedos.sourceforge.net/freecom
+.
+
+
+# Displayed when the shell is to terminate, but has been started
+# with /P option <-> shell cannot exist;
+# This is a crash situation, because FreeCOM won't reach this situation
+# normally otherwise
+# All newlines must be prefixed by \r's !
+:TEXT_MSG_REBOOT_NOW#1
+\r\n\r
+Interpreter polece‰ zaraz zostanie zako‰czony, choÜ jest to\r
+zabronione (zwykle przez opcj© "/P").\r
+Uruchom ponownie komputer albo, jeòli interpreter dziaàa\r
+w òrodowisku wielozadaniowym, zako‰cz ten proces/zadanie r©cznie.\r
+.
+
+# Displayed during the initialization phase of FreeCOM, if its own
+# filename could not be determined.
+:TEXT_MSG_FREECOM_NOT_FOUND#1
+Nie znaleziono pliku wykonywalnego FreeCOM.
+Podaj peàn• òcieæk© do COMMAND.COM jako
+pierwszy argument polecenia COMMAND, na przykàad:
+C:\\FDOS
+.
+
+
+:TEXT_MEMORY_ENVIRONMENT#1%
+Segment òrodowiska     : maks %5u bajt¢w; wolnych %5u bajt¢w
+.
+:TEXT_MEMORY_CONTEXT#1%
+Segment kontekstu      : maks %5u bajt¢w; wolnych %5u bajt¢w
+.
+:TEXT_MEMORY_HEAP#1%
+Sterta                 : wolnych %5lu bajt¢w
+.
+:TEXT_MEMORY_CTXT_ALIAS#1%
+\tAliasy         : limit %5u bajt¢w, zaj©te %5u bajt¢w, %5u pozycji
+.
+:TEXT_MEMORY_CTXT_HISTORY#1%
+\tHistoria       : limit %5u bajt¢w, zaj©te %5u bajt¢w, %5u pozycji
+.
+:TEXT_MEMORY_CTXT_DIRSTACK#1%
+\tStos katalog¢w : limit %5u bajt¢w, zaj©te %5u bajt¢w, %5u pozycji
+.
+:TEXT_MEMORY_CTXT_LASTDIR#1%
+\tPoprz. katalog : zaj©te %5u bajt¢w, %5u pozycji
+.
+:TEXT_MEMORY_CTXT_BATCH#1%
+\tZagn. wsadowe  : zaj©te %5u bajt¢w, %5u pozycji
+.
+:TEXT_MEMORY_CTXT_SWAPINFO#1%
+\tDane wymiany   : zaj©te %5u bajt¢w, %5u pozycji
+.
+
+
+## CHCP
+:TEXT_ERROR_GET_CODEPAGE#1
+Nie udaào si© odczytaÜ bieæ•cej strony kodowej z systemu.
+.
+:TEXT_ERROR_SET_CODEPAGE#1
+Nie udaào si© zmieniÜ bieæ•cej strony kodowej.
+.
+:TEXT_DISPLAY_CODEPAGE#1%
+Bieæ•ca strona kodowa: %u.
+Strona kodowa systemu (wàaòciwa): %u.
+.
+
+#
+# Command help text
+#
+
+:TEXT_CMDHELP_ALIAS
+Wyòwietla, ustawia lub usuwa aliasy.
+
+ALIAS [zmienna[=][ci•g]]
+
+  zmienna   Okreòla nazw© aliasu.
+  ci•g      Okreòla ci•g znak¢w przypisywany do aliasu.
+
+
+Wpisz ALIAS bez parametr¢w, aby wyòwietliÜ bieæ•ce aliasy.
+.
+
+:TEXT_CMDHELP_BEEP
+Wydaje sygnaà d´wi©kowy.
+.
+
+:TEXT_CMDHELP_BREAK
+Wà•cza lub wyà•cza rozszerzone sprawdzanie klawiszy CTRL+C.
+
+BREAK [ON | OFF]
+
+Wpisz BREAK bez parametru, aby wyòwietliÜ bieæ•ce ustawienie BREAK.
+.
+
+:TEXT_CMDHELP_CALL#1
+Wywoàuje jeden program wsadowy z innego.
+
+CALL [/S | /N] [/Y] [dysk:][òcieæka]nazwapliku [parametry-wsadowe]
+
+  parametry-wsadowe  Okreòla wszystkie informacje wiersza polece‰ wymagane
+                     przez program wsadowy.
+  /S wymusza, /N wyà•cza wymian© (swap) FreeCOM.
+  /Y wà•cza tryb krokowy podczas wykonywania polecenia.
+.
+
+:TEXT_CMDHELP_CD
+Wyòwietla nazw© bieæ•cego katalogu lub zmienia bieæ•cy katalog.
+
+CHDIR [dysk:][òcieæka]
+CHDIR[..]
+CD [dysk:][òcieæka]
+CD[..]
+CD -
+
+  ..   Oznacza przejòcie do katalogu nadrz©dnego.
+  -    Jeòli wà•czona jest funkcja "poprzedni katalog", przechodzi do niego.
+
+Wpisz CD dysk:, aby wyòwietliÜ bieæ•cy katalog na podanym dysku.
+Wpisz CD bez parametr¢w, aby wyòwietliÜ bieæ•cy dysk i katalog.
+Zobacz teæ: CDD
+.
+
+:TEXT_CMDHELP_CDD
+Wyòwietla nazw© bieæ•cego katalogu lub zmienia bieæ•cy katalog i dysk.
+
+CDD [dysk:][òcieæka]
+CDD[..]
+
+  ..   Oznacza przejòcie do katalogu nadrz©dnego.
+  -    Jeòli wà•czona jest funkcja "poprzedni katalog", przechodzi do niego.
+
+Jeòli podano dysk:, zmienia si© teæ bieæ•cy dysk; to jedyna r¢ænica
+w stosunku do "CHDIR".
+Wpisz CD bez parametr¢w, aby wyòwietliÜ bieæ•cy dysk i katalog.
+.
+
+:TEXT_CMDHELP_CHCP
+Wyòwietla lub ustawia numer aktywnej strony kodowej.
+
+CHCP [nnn]
+
+  nnn   Okreòla numer strony kodowej.
+
+Wpisz CHCP bez parametru, aby wyòwietliÜ numer aktywnej strony kodowej.
+.
+
+:TEXT_CMDHELP_CLS
+Czyòci ekran.
+
+CLS
+.
+
+:TEXT_CMDHELP_COMMAND
+Uruchamia now• kopi© interpretera polece‰ FreeDOS.
+
+COMMAND [[dysk:]òcieæka] [urz•dzenie] [/E:nnnnn] [/L:nnnn] [/U:nnn] [/P] [/MSG]
+                       [/LOW] [/Y [/[C|K] polecenie]]
+  [dysk:]òcieæka  Okreòla katalog zawieraj•cy COMMAND.COM.
+  urz•dzenie      Okreòla urz•dzenie wejòcia i wyjòcia polece‰.
+  /E:nnnnn        Ustawia pocz•tkowy rozmiar òrodowiska na nnnnn bajt¢w.
+                  (nnnnn powinno byÜ z zakresu od 256 do 32 768).
+  /L:nnnn         Okreòla dàugoòÜ bufor¢w wewn©trznych (wymaga r¢wnieæ /P).
+                  (nnnn powinno byÜ z zakresu od 128 do 1024).
+  /U:nnn          Okreòla dàugoòÜ bufora wejòciowego (wymaga r¢wnieæ /P).
+                  (nnn powinno byÜ z zakresu od 128 do 255).
+  /P              Ustala nowy interpreter polece‰ (wyjòcie niemoæliwe).
+  /MSG            Przechowuje komunikaty bà©d¢w w pami©ci (wymaga r¢wnieæ /P).
+  /LOW            Wymusza trzymanie danych rezydentnych interpretera w pami©ci
+                  niskiej.
+  /Y              Wykonuje krokowo program wsadowy podany przez /C lub /K.
+  /C polecenie    Wykonuje podane polecenie i powraca.
+  /K polecenie    Wykonuje podane polecenie i kontynuuje dziaàanie.
+.
+
+:TEXT_CMDHELP_COPY
+Kopiuje jeden lub wiele plik¢w w inne miejsce.
+
+COPY [/A | /B] ´r¢dào [/A | /B] [+ ´r¢dào [/A | /B] [+ ...]] [cel
+  [/A | /B]] [/V] [/Y | /-Y]
+
+  ´r¢dào       Okreòla plik lub pliki, kt¢re maj• byÜ kopiowane.
+  /A           Wskazuje, æe plik jest plikiem tekstowym ASCII.
+  /B           Wskazuje, æe plik jest binarny.
+  cel          Okreòla katalog i/lub nazw© pliku dla nowych plik¢w.
+  /V           Weryfikuje, czy nowe pliki s• zapisane prawidàowo.
+  /Y           Pomija æ•danie potwierdzenia zast•pienia istniej•cego
+               pliku docelowego.
+  /-Y          Powoduje æ•danie potwierdzenia zast•pienia istniej•cego
+               pliku docelowego.
+
+Przeà•cznik /Y moæe byÜ wst©pnie ustawiony w zmiennej òrodowiskowej COPYCMD.
+Moæna go zast•piÜ przeà•cznikiem /-Y w wierszu polece‰.
+
+Aby doà•czaÜ pliki, okreòl pojedynczy plik docelowy i kilka plik¢w
+´r¢dàowych (symbole wieloznaczne lub format plik1+plik2+plik3).
+.
+
+:TEXT_CMDHELP_CTTY
+Zmienia urz•dzenie terminala uæywane do sterowania systemem.
+
+CTTY urz•dzenie
+
+  urz•dzenie   Urz•dzenie terminala, kt¢re ma byÜ uæywane, np. COM1.
+.
+
+:TEXT_CMDHELP_DATE#1
+Wyòwietla lub ustawia dat©.
+
+DATE [/D] [data]
+
+Aby wyòwietliÜ bieæ•c• dat© i æ•danie podania nowej, wpisz DATE bez
+parametr¢w. Naciònij klawisz ENTER, aby zachowaÜ t© sam• dat©.
+
+/D wyà•cza tryb interaktywny polecenia DATE.
+.
+
+:TEXT_CMDHELP_DEL#2
+Usuwa jeden lub wiele plik¢w.
+
+DEL [dysk:][òcieæka]nazwapliku [/P] [/V]
+ERASE [dysk:][òcieæka]nazwapliku [/P] [/V]
+
+  [dysk:][òcieæka]nazwapliku  Okreòla pliki do usuni©cia. Wiele plik¢w
+                              moæna okreòliÜ symbolami wieloznacznymi.
+  /P    Ω•da potwierdzenia przed usuni©ciem kaædego pliku.
+  /V    Wyòwietla wszystkie usuni©te pliki.
+.
+
+:TEXT_CMDHELP_DIR#4
+Wyòwietla list© plik¢w i podkatalog¢w katalogu.
+
+DIR [dysk:][òcieæka][nazwapliku] [/P] [/W] [/A[[:]atrybuty]]
+  [/O[[:]kolejnoòÜ]] [/S] [/B] [/L]
+
+  [dysk:][òcieæka][nazwapliku]
+            Okreòla dysk, katalog i/lub pliki do umieszczenia na liòcie.
+            (Moæe to byÜ rozszerzony opis pliku lub wiele opis¢w plik¢w.)
+ /P         Zatrzymuje si© po kaædym peànym ekranie informacji.
+ /W         Uæywa formatu szerokiej listy.
+ /A         Wyòwietla pliki z podanymi atrybutami. (Domyòlnie /ADHSRA)
+ atrybuty    D  Katalogi                   R  Pliki tylko do odczytu
+             H  Pliki ukryte               A  Pliki gotowe do archiwizacji
+             S  Pliki systemowe            -  Prefiks oznaczaj•cy "nie"
+ /O         Wyòwietla pliki w posortowanej kolejnoòci.
+ kolejnoòÜ   N  Wg nazwy (alfabetycznie)   S  Wg rozmiaru (od najmniejszych)
+             E  Wg rozszerzenia (alfab.)   D  Wg daty (od najstarszych)
+             G  Najpierw katalogi          -  Prefiks odwracaj•cy kolejnoòÜ
+             U  Bez sortowania             Domyòlnie /ONG
+ /S         Wyòwietla pliki w podanym katalogu i wszystkich podkatalogach.
+ /B         Uæywa prostego formatu (bez nagà¢wka i podsumowania).
+ /L         Uæywa maàych liter.
+ /Y lub /4  Wyòwietla rok w formacie czterocyfrowym.
+
+Przeà•czniki mog• byÜ wst©pnie ustawione w zmiennej òrodowiskowej DIRCMD.
+Aby je wyà•czyÜ, poprzed´ przeà•cznik znakiem - (minus), np. /-W.
+.
+
+:TEXT_CMDHELP_DOSKEY#1
+Zewn©trzny program DOSKEY zostaà wbudowany we FreeCOM.
+Klawisze strzaàek W G‡R® i W D‡ù przywoàuj• histori©, a HISTORY j• wyòwietla.
+Klawisze strzaàek W LEWO i W PRAWO oraz END i HOME sàuæ• do poruszania si©
+po wierszu polece‰, a INSERT przeà•cza tryb zast©powania i wstawiania.
+Klawisz TAB uzupeània bieæ•cy wyraz jako nazw© pliku; naciòni©ty dwa razy
+pokazuje wszystkie pasuj•ce pliki.
+.
+
+:TEXT_CMDHELP_ORIGINAL_DOSKEY#1
+Edytuje i przywoàuje wiersze polece‰ oraz tworzy makra.
+
+DOSKEY [/przeà•cznik ...] [nazwamakra=[tekst]]
+
+  /BUFSIZE:rozm Ustawia rozmiar bufora makr i polece‰       (domyòlnie: 512)
+  /ECHO:on|off  Wà•cza/wyà•cza echo rozwini©Ü makr          (domyòlnie: on)
+  /FILE:plik    Okreòla plik z list• makr
+  /HISTORY      Wyòwietla wszystkie polecenia zapami©tane w pami©ci
+  /INSERT       Wstawia nowe znaki do wiersza podczas pisania
+  /KEYSIZE:rozm Ustawia rozmiar bufora klawiatury           (domyòlnie: 15)
+  /LINE:rozm    Ustawia maks. rozmiar bufora edycji wiersza (domyòlnie: 128)
+  /MACROS       Wyòwietla wszystkie makra DOSKey
+  /OVERSTRIKE   Zast©puje znaki w wierszu podczas pisania   (domyòlnie)
+  /REINSTALL    Instaluje now• kopi© DOSKey
+  nazwamakra    Okreòla nazw© tworzonego makra
+  tekst         Okreòla polecenia przypisane do makra
+
+  Strzaàki W G‡R®, W D‡ù przywoàuj• polecenia
+      Esc czyòci bieæ•ce polecenie
+       F7 wyòwietla histori© polece‰
+   Alt+F7 czyòci histori© polece‰
+[znaki]F8 szuka polecenia zaczynaj•cego si© od [znaki]
+       F9 wybiera polecenie wedàug numeru
+  Alt+F10 usuwa definicje makr
+
+W definicjach makr DOSKey moæna uæywaÜ nast©puj•cych kod¢w specjalnych:
+  $T     Separator polece‰: pozwala umieòciÜ kilka polece‰ w makrze
+  $1-$9  Parametry wsadowe: odpowiadaj• %1-%9 w programach wsadowych
+  $*     Zast©powany wszystkim, co nast©puje po nazwie makra w wierszu
+.
+
+:TEXT_CMDHELP_ECHO
+Wyòwietla komunikaty lub wà•cza i wyà•cza echo polece‰.
+
+  ECHO [ON | OFF]
+  ECHO [komunikat]
+  ECHO.
+
+ECHO. wyòwietla pusty wiersz (tylko w plikach wsadowych).
+Wpisz ECHO bez parametr¢w, aby wyòwietliÜ bieæ•ce ustawienie echa.
+.
+
+:TEXT_CMDHELP_EXIT
+Ko‰czy dziaàanie interpretera polece‰ FreeDOS, chyba æe zaàadowano go z /P.
+
+EXIT
+.
+
+:TEXT_CMDHELP_FOR
+Uruchamia podane polecenie dla kaædego pliku z zestawu plik¢w.
+
+FOR %%zmienna IN (zestaw) DO polecenie [parametry-polecenia]
+
+  %%zmienna  Okreòla parametr wymienny.
+  (zestaw)   Okreòla zestaw jednego lub kilku plik¢w. Moæna uæywaÜ symboli
+             wieloznacznych.
+  polecenie  Okreòla polecenie wykonywane dla kaædego pliku.
+  parametry-polecenia
+             Okreòla parametry lub przeà•czniki dla podanego polecenia.
+
+Aby uæyÜ polecenia FOR w programie wsadowym, wpisz %%%%zmienna zamiast
+%%zmienna.
+
+Na przykàad:
+  FOR %%%%f IN (---pocz•tek--- a*.* ---koniec---) DO ECHO - %%%%f -
+.
+
+:TEXT_CMDHELP_GOTO
+Kieruje interpreter polece‰ do wiersza programu wsadowego o podanej etykiecie.
+
+GOTO etykieta
+
+  etykieta   Okreòla ci•g tekstowy, kt¢ry jest etykiet• w programie wsadowym.
+
+Etykiet© wpisuje si© w osobnym wierszu, rozpoczynaj•c od dwukropka.
+.
+
+:TEXT_CMDHELP_HISTORY#1
+Polecenie historii.
+
+HISTORY [rozmiar]
+
+Bez parametru "rozmiar" wyòwietla bieæ•c• zawartoòÜ bufora historii
+wiersza polece‰.
+Z parametrem "rozmiar" zmienia rozmiar bufora historii.
+.
+
+:TEXT_CMDHELP_IF
+Wykonuje przetwarzanie warunkowe w programach wsadowych.
+
+IF [NOT] ERRORLEVEL liczba polecenie
+IF [NOT] ci•g1==ci•g2 polecenie
+IF [NOT] EXIST nazwapliku polecenie
+IF /I ci•g==CI§G
+
+  NOT                Wykonuje polecenie tylko, gdy warunek nie jest speàniony.
+  ERRORLEVEL liczba  Okreòla warunek prawdziwy, jeæeli ostatni uruchomiony
+                     program zwr¢cià kod wyjòcia r¢wny lub wi©kszy od
+                     podanej liczby.
+  polecenie          Okreòla polecenie, kt¢re ma zostaÜ wykonane, jeæeli
+                     warunek zostanie speàniony.
+  ci•g1==ci•g2       Okreòla warunek prawdziwy, jeæeli podane ci•gi tekstowe
+                     s• r¢wne.
+  EXIST nazwapliku   Okreòla warunek prawdziwy, jeæeli podany plik istnieje.
+  /I ci•g==CI§G      Pomija r¢ænic© mi©dzy wielkimi i maàymi literami
+.
+
+:TEXT_CMDHELP_LFNFOR
+Wà•cza lub wyà•cza dàugie nazwy plik¢w w FOR i przy uzupeànianiu nazw plik¢w.
+
+LFNFOR [ON | OFF]
+LFNFOR COMPLETE [ON | OFF]
+
+Wpisz LFNFOR lub LFNFOR COMPLETE bez parametru, aby wyòwietliÜ bieæ•ce
+ustawienie LFNFOR.
+.
+
+:TEXT_CMDHELP_LH
+ùaduje program do obszaru pami©ci g¢rnej.
+
+LOADHIGH [dysk:][òcieæka]nazwapliku [parametry]
+LOADHIGH [/L:obszar1[,rozmin1][;obszar2[,rozmin2]...] [/S]]
+         [dysk:][òcieæka]nazwapliku [parametry]
+
+/L:obszar1[,rozmin1][;obszar2[,rozmin2]]...
+            Okreòla obszary pami©ci, do kt¢rych ma byÜ àadowany program.
+            Obszar1 okreòla numer pierwszego obszaru pami©ci; rozmin1
+            okreòla rozmiar minimalny, jeæeli istnieje, dla obszaru1.
+            Obszar2 i rozmin2 okreòlaj• numer i minimalny rozmiar drugiego
+            obszaru, jeæeli istnieje. Moæna podaÜ dowoln• liczb© obszar¢w.
+
+/S          Zmniejsza blok UMB do rozmiaru minimalnego podczas àadowania
+            programu.
+
+[dysk:][òcieæka]nazwapliku
+            Okreòla lokalizacj© i nazw© programu.
+.
+
+:TEXT_CMDHELP_LOADFIX
+ùaduje program powyæej pierwszych 64 KB pami©ci i uruchamia go.
+
+LOADFIX [dysk:][òcieæka]nazwapliku
+
+Uæyj LOADFIX, jeòli przy àadowaniu programu do pami©ci niskiej pojawia si©
+komunikat "Packed file corrupt".
+.
+
+:TEXT_CMDHELP_MD
+Tworzy katalog.
+
+MKDIR [dysk:]òcieæka
+MD [dysk:]òcieæka
+.
+
+:TEXT_CMDHELP_PATH
+Wyòwietla lub ustawia òcieæk© wyszukiwania plik¢w wykonywalnych.
+
+PATH [[dysk:]òcieæka[;...]]
+PATH ;
+
+Aby wyczyòciÜ òcieæk© wyszukiwania i szukaÜ tylko w bieæ•cym katalogu,
+wpisz PATH ;.
+Aby wyòwietliÜ bieæ•c• òcieæk©, wpisz PATH bez parametr¢w.
+.
+
+:TEXT_CMDHELP_PAUSE
+Wstrzymuje przetwarzanie programu wsadowego i wyòwietla komunikat:
+"Naciònij dowolny klawisz, aby kontynuowaÜ...." lub podany komunikat.
+
+PAUSE [komunikat]
+.
+
+:TEXT_CMDHELP_PROMPT
+Zmienia znak zgàoszenia.
+
+PROMPT [tekst]
+
+  tekst    Okreòla nowy znak zgàoszenia.
+
+Znak zgàoszenia moæna zbudowaÜ ze zwykàych znak¢w oraz kod¢w specjalnych:
+
+  $Q   = (znak r¢wnoòci)
+  $$   $ (znak dolara)
+  $T   Bieæ•ca godzina
+  $D   Bieæ•ca data
+  $P   Bieæ•cy dysk i òcieæka
+  $V   Numer wersji interpretera polece‰ FreeDOS
+  $N   Bieæ•cy dysk
+  $G   > (znak wi©kszoòci)
+  $L   < (znak mniejszoòci)
+  $B   | (potok)
+  $H   Backspace (usuwa poprzedni znak)
+  $E   Kod Escape (kod ASCII 27)
+  $_   Powr¢t karetki i wysuw wiersza
+
+Wpisz PROMPT bez parametr¢w, aby przywr¢ciÜ domyòlny znak zgàoszenia.
+.
+
+:TEXT_CMDHELP_PUSHD
+Odkàada bieæ•cy katalog na stos katalog¢w i opcjonalnie zmienia bieæ•cy
+katalog roboczy.
+
+PUSHD [[dysk:]òcieæka]
+  gdzie [dysk:]òcieæka to katalog, do kt¢rego chcesz przejòÜ.
+.
+
+:TEXT_CMDHELP_POPD
+Zdejmuje katalog ze stosu katalog¢w i przechodzi do niego.
+
+POPD [*]
+  Parametr '*' czyòci stos katalog¢w.
+.
+
+:TEXT_CMDHELP_DIRS
+Wyòwietla zawartoòÜ stosu katalog¢w.
+
+DIRS
+.
+
+:TEXT_CMDHELP_RD
+Usuwa pusty katalog.
+
+RMDIR [dysk:]òcieæka
+RD [dysk:]òcieæka
+.
+
+:TEXT_CMDHELP_REM
+Oznacza komentarze w pliku wsadowym lub pliku CONFIG.SYS.
+
+REM [komentarz]
+.
+
+:TEXT_CMDHELP_REN
+Zmienia nazw© pliku/katalogu lub plik¢w/katalog¢w.
+
+RENAME [dysk:][òcieæka][katalog1 | plik1] [katalog2 | plik2]
+REN [dysk:][òcieæka][katalog1 | plik1] [katalog2 | plik2]
+
+Uwaga: dla celu nie moæna podaÜ innego dysku ani òcieæki. Sàuæy do tego
+polecenie MOVE.
+.
+
+:TEXT_CMDHELP_SET#1
+Wyòwietla, ustawia lub usuwa zmienne òrodowiskowe.
+
+SET [/C] [/P] [/E] [/U] [zmienna[=[ci•g]]]
+
+  zmienna  Okreòla nazw© zmiennej òrodowiskowej.
+  ci•g     Okreòla ci•g znak¢w przypisywany do zmiennej.
+
+* Jeòli nie podano ci•gu, zmienna jest usuwana ze òrodowiska.
+
+Wpisz SET bez parametr¢w, aby wyòwietliÜ bieæ•ce zmienne òrodowiskowe.
+
+Wpisz SET ZMIENNA, aby wyòwietliÜ wartoòÜ zmiennej ZMIENNA.
+
+/C zachowuje wielkoòÜ liter nazwy zmiennej; domyòlnie nazwa jest zamieniana
+na wielkie litery, chyba æe zmienna juæ istnieje w òrodowisku - wtedy
+wielkoòÜ liter zostaje bez zmian.
+
+/P wyòwietla ci•g jako pytanie i przypisuje zmiennej odpowied´ uæytkownika.
+
+/E ustawia zmienn• na pierwszy wiersz wyniku polecenia podanego jako
+[ci•g].
+
+/U zamienia [ci•g] na wielkie litery.
+.
+
+:TEXT_CMDHELP_SHIFT#1
+Zmienia pozycje parametr¢w wymiennych w pliku wsadowym.
+
+SHIFT [DOWN]
+
+DOWN przesuwa okno argument¢w w stron© pocz•tku (%%0), w przeciwnym razie
+w stron© ko‰ca.
+.
+
+:TEXT_CMDHELP_TIME#1
+Wyòwietla lub ustawia czas systemowy.
+
+TIME [/T] [godzina]
+
+Aby wyòwietliÜ bieæ•c• godzin© i æ•danie podania nowej, wpisz TIME bez
+parametr¢w. Naciònij klawisz ENTER, aby zachowaÜ t© sam• godzin©.
+
+/T wyà•cza tryb interaktywny polecenia TIME.
+.
+
+:TEXT_CMDHELP_TRUENAME
+Wyòwietla peàn• nazw© podanej òcieæki.
+
+TRUENAME [dysk:][òcieæka][nazwapliku]
+.
+
+:TEXT_CMDHELP_TYPE
+Wyòwietla zawartoòÜ plik¢w tekstowych.
+
+TYPE [dysk:][òcieæka]nazwapliku
+.
+
+:TEXT_CMDHELP_VER
+Wyòwietla wersj© interpretera polece‰ FreeDOS i inne informacje.
+
+VER [/R] [/W] [/D] [/C]
+
+ /R         Wyòwietla wersj© j•dra i inne informacje.
+ /W         Gwarancja interpretera polece‰ FreeDOS.
+ /D         Informacje o rozpowszechnianiu interpretera polece‰ FreeDOS.
+ /C         Wsp¢àtw¢rcy interpretera polece‰ FreeDOS.
+.
+
+:TEXT_CMDHELP_VERIFY
+Informuje system plik¢w FreeDOS, czy sprawdzaÜ poprawnoòÜ zapisu plik¢w
+na dysku.
+
+VERIFY [ON | OFF]
+
+Wpisz VERIFY bez parametru, aby wyòwietliÜ bieæ•ce ustawienie VERIFY.
+.
+
+:TEXT_CMDHELP_FDDEBUG
+Jeòli FreeDOS skompilowano z debugowaniem, to polecenie wà•cza lub wyà•cza
+komunikaty debugowania albo pokazuje, czy s• wà•czone.
+
+FDDEBUG [ON | OFF | plik]
+
+Wpisz FDDEBUG bez parametru, aby wyòwietliÜ bieæ•ce ustawienie komunikat¢w
+debugowania.
+Jeòli podano plik, wszystkie komunikaty debugowania trafiaj• do tego pliku;
+jeòli plik juæ istnieje, s• dopisywane na jego ko‰cu. Specjalne nazwy
+"stdout" i "stderr" kieruj• komunikaty na standardowe wyjòcie lub
+standardowe wyjòcie bà©d¢w.
+.
+
+:TEXT_CMDHELP_VOL
+Wyòwietla etykiet© woluminu dysku i numer seryjny, jeæeli istniej•.
+
+VOL [dysk:]
+.
+
+:TEXT_CMDHELP_QUESTION#1
+Wyòwietla list© polece‰ i funkcji dost©pnych w interpreterze polece‰.
+
+?
+?polecenie [argument]
+
+Pierwsza postaÜ wyòwietla wszystkie dost©pne polecenia wewn©trzne i funkcje.
+Druga pyta, czy wykonaÜ podane polecenie, jak w trybie krokowym.
+.
+
+:TEXT_CMDHELP_WHICH
+Wyszukuje i wyòwietla plik wykonywalny dla kaædego podanego polecenia.
+
+WHICH polecenie...
+.
+
+:TEXT_CMDHELP_MEMORY#1
+Wyòwietla pami©Ü wewn©trzn• uæywan• przez FreeCOM.
+
+MEMORY
+
+.
+
+:TEXT_ERROR_COPY_PLUS_DESTINATION#1
+Cel polecenia COPY nie moæe zawieraÜ znaku plus ('+').
+.
+
+:TEXT_DELETE_FILE#1%
+Usuwanie pliku "%s".
+.
+
+:TEXT_ERROR_WRITE_FILE_DISC_FULL#0%
+Nie moæna zapisaÜ do pliku '%s';
+czy dysk jest peàny? (potrzeba %lu bajt¢w)
+.
+
+# Displayed for BIGcopy(), when copying takes quite a long time.
+# **_NO_END if the input file size is unknown.
+# Both must end in \r rather than \n!!
+:TEXT_COPY_COPIED_NO_END#0%
+skopiowano %luKB/???KB\r\
+.
+:TEXT_COPY_COPIED#0%
+skopiowano %luKB/%luKB\r\
+.
+
+:TEXT_ERROR_FCOM_IS_DEVICE#0%
+FreeCOM nie moæe byÜ urz•dzeniem: "%s"
+.
+:TEXT_ERROR_FCOM_INVALID#0%
+Ten plik nie jest prawidàowym FreeCOM albo ma niezgodn• wersj©:
+%s
+.
+
+:TEXT_ERROR_LOADING_STRINGS
+Nie udaào si© wczytaÜ komunikat¢w do pami©ci - poàoæenie wskazane
+w %COMSPEC% jest chyba nieprawidàowe. Podaj inne poàoæenie FreeCOM,
+z kt¢rego moæna wczytaÜ komunikaty, np.:
+C:\\COMMAND.COM
+albo naciònij Enter, aby zrezygnowaÜ z wczytywania komunikat¢w.
+.
+
+:TEXT_TERMINATING
+Ko‰czenie pracy.
+.
+
+:TEXT_HIDDEN_CRITER#0%
+Pomini©te æ•dania obsàugi bà©du krytycznego: %u.
+.
+
+# The exit reasons MUST be kept in this order!
+:TEXT_DISP_EXITCODE#0%
+Kod wyjòcia (ERRORLEVEL): %u, przyczyna: %u (%s)
+.
+:TEXT_EXIT_REASON_NEG_1
+bà•d API DOS\
+.
+:TEXT_EXIT_REASON_0
+zako‰czono poprawnie\
+.
+:TEXT_EXIT_REASON_1
+przerwano przez ^Break\
+.
+:TEXT_EXIT_REASON_2
+przerwano przez bà•d krytyczny\
+.
+:TEXT_EXIT_REASON_3
+pozostaà w pami©ci (TSR)\
+.
+:TEXT_ERROR_EXE_CORRUPT
+Uszkodzony plik EXE\
+.
