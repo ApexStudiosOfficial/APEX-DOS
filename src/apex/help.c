@@ -22,7 +22,7 @@ static const char * const Lines[] = {
     "  DELTREE  deletes a folder and all     LABEL    names a disk",
     "           that's in it                 SYS      makes a disk start APEX-DOS",
     "  DIR      lists files                  VOL      shows a disk's name",
-    "  MD       makes a folder",
+    "  MD       makes a folder               SCANDISK checks a disk for problems",
     "  MOVE     moves or renames files       The system",
     "  RD       removes a folder             DATE     shows or sets the date",
     "  REN      renames files                TIME     shows or sets the time",

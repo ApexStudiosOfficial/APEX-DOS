@@ -12,7 +12,7 @@ QEMU and ApexOS's Apex Internal PC. Apex97, a 16-bit desktop in the style of Win
 | Disk | What's on it |
 | --- | --- |
 | `APEXDOS1.IMG` | Disk 1, the startup disk: the kernel, COMMAND.COM, Setup, FDISK, FORMAT, SYS, HIMEMX, EDIT, MEM, HELP |
-| `APEXDOS2.IMG` | Disk 2: XCOPY, MORE, FIND, SORT, FC, COMP, ATTRIB, CHOICE, DELTREE, LABEL, MOVE, TREE, CTMOUSE |
+| `APEXDOS2.IMG` | Disk 2: SCANDISK, XCOPY, MORE, FIND, SORT, FC, COMP, ATTRIB, CHOICE, DELTREE, LABEL, MOVE, TREE, CTMOUSE |
 
 Start the PC from Disk 1 and Setup runs by itself: it partitions a new hard disk (restarting once), formats
 drive C, copies the files to `C:\APEXDOS` (asking for Disk 2), makes C: bootable and writes `CONFIG.SYS` and
@@ -34,7 +34,7 @@ On Linux (x86-64), with NASM, Python 3, gcc, make, git and curl:
 | `src/kernel` | the FreeDOS kernel (KERNEL.SYS, SYS.COM, the boot sectors); APEX-DOS starts quietly ("Starting APEX-DOS...") |
 | `src/command` | FreeCOM, the command interpreter; `VER` says APEX-DOS |
 | `src/utils` | the FreeDOS utilities; EDIT is built with OpenWatcom through `edit/source/tccompat.h`, FORMAT gets the `msghlpr` file its source is missing |
-| `src/apex` | APEX-DOS's own: SETUP, TREE and HELP |
+| `src/apex` | APEX-DOS's own: SETUP, TREE, HELP and SCANDISK (Apex ScanDisk: checks and fixes FAT12/16/32 drives) |
 | `disks` | Disk 1's CONFIG.SYS and AUTOEXEC.BAT, and the README on the disks |
 | `tools` | `mkfloppy.py` (makes the FAT12 disk images), `get-toolchain.sh` |
 

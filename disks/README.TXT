@@ -3,7 +3,7 @@ APEX-DOS 1.0
 
 APEX-DOS is a small text-based operating system, a companion to ApexOS.
 It's built on FreeDOS: the FreeDOS kernel and command interpreter (FreeCOM)
-and the FreeDOS utilities, with APEX-DOS's own Setup, TREE and HELP.
+and the FreeDOS utilities, with APEX-DOS's own Setup, TREE, HELP and ScanDisk.
 
 The disks
 ---------

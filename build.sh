@@ -72,9 +72,9 @@ done
     q wlink system dos option quiet option stack=8k name edit.exe file { $(ls *.obj | tr '\n' ' ') }
 ) && cp "$U/edit/o/edit.exe" "$OUT/EDIT.EXE"
 # ------------------------------------------------------------ APEX-DOS's own: Setup, TREE, HELP
-log "Setup, TREE and HELP"
-( cd "$OBJ/apex" && q $WCL -ms -fe=setup.exe setup.c && q $WCL -ms -fe=tree.exe tree.c && q $WCL -ms -fe=help.exe help.c )
-cp "$OBJ/apex/setup.exe" "$OUT/SETUP.EXE"; cp "$OBJ/apex/tree.exe" "$OUT/TREE.EXE"; cp "$OBJ/apex/help.exe" "$OUT/HELP.EXE"
+log "Setup, TREE, HELP and ScanDisk"
+( cd "$OBJ/apex" && q $WCL -ms -fe=setup.exe setup.c && q $WCL -ms -fe=tree.exe tree.c && q $WCL -ms -fe=help.exe help.c && q $WCL -ml -fe=scandisk.exe scandisk.c )
+cp "$OBJ/apex/setup.exe" "$OUT/SETUP.EXE"; cp "$OBJ/apex/tree.exe" "$OUT/TREE.EXE"; cp "$OBJ/apex/help.exe" "$OUT/HELP.EXE"; cp "$OBJ/apex/scandisk.exe" "$OUT/SCANDISK.EXE"
 # ------------------------------------------------------------ smaller programs (not the drivers, the kernel or COMMAND.COM)
 log "compressing"
 for f in "$OUT"/*.EXE; do
@@ -92,7 +92,7 @@ echo "APEX-DOS $VERSION Disk 1" > "$STAGE/DISK1.TAG"
 echo "APEX-DOS $VERSION Disk 2" > "$STAGE/DISK2.TAG"
 # which disk each program is on; Setup copies them in this order (R: the root of C:, D: C:\APEXDOS)
 DISK1="FDISK.EXE FORMAT.EXE SYS.COM HIMEMX.EXE EDIT.EXE MEM.EXE HELP.EXE"
-DISK2="XCOPY.EXE MORE.EXE FIND.EXE SORT.EXE FC.EXE COMP.COM ATTRIB.EXE CHOICE.EXE DELTREE.COM LABEL.EXE MOVE.EXE TREE.EXE CTMOUSE.COM README.TXT"
+DISK2="SCANDISK.EXE XCOPY.EXE MORE.EXE FIND.EXE SORT.EXE FC.EXE COMP.COM ATTRIB.EXE CHOICE.EXE DELTREE.COM LABEL.EXE MOVE.EXE TREE.EXE CTMOUSE.COM README.TXT"
 {
     echo "; SETUP.INF - the APEX-DOS $VERSION files: disk,name,R (root of C:) or D (the APEX-DOS folder),size"
     echo "[files]"
